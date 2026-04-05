@@ -278,10 +278,18 @@ class Node(abc.ABC, metaclass=NodeMeta):
         return hash(self._nodeid)
 
     def setup(self) -> None:
-        pass
+        """Set up this node before running the test.
+
+        Called by the test runner as part of the setup/call/teardown lifecycle.
+        Subclasses can override this to add custom setup logic.
+        """
 
     def teardown(self) -> None:
-        pass
+        """Tear down this node after running the test.
+
+        Called by the test runner as part of the setup/call/teardown lifecycle.
+        Subclasses can override this to add custom teardown logic.
+        """
 
     def iter_parents(self) -> Iterator[Node]:
         """Iterate over all parent collectors starting from and including self
@@ -371,6 +379,7 @@ class Node(abc.ABC, metaclass=NodeMeta):
         return extra_keywords
 
     def listnames(self) -> list[str]:
+        """Return a list of names from the root collector down to and including self."""
         return [x.name for x in self.listchain()]
 
     def addfinalizer(self, fin: Callable[[], object]) -> None:
@@ -539,6 +548,12 @@ class Collector(Node, abc.ABC):
 def _check_initialpaths_for_relpath(
     initial_paths: frozenset[Path], path: Path
 ) -> str | None:
+    """Return a relative path string if ``path`` is under one of the ``initial_paths``.
+
+    Returns an empty string when ``path`` is exactly one of the initial paths,
+    a relative path string when ``path`` is a descendant of one of them,
+    or ``None`` when no match is found.
+    """
     if path in initial_paths:
         return ""
 

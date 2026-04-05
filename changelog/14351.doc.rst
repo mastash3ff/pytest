@@ -1,0 +1,1 @@
+Added docstrings to :class:`~pytest.Node` methods ``setup``, ``teardown``, and ``listnames``, and to the internal ``_check_initialpaths_for_relpath`` helper.
